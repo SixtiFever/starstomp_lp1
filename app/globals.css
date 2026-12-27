@@ -1,0 +1,410 @@
+:root {
+  --cream: #fff2e0;
+  --gold: #ffc766;
+  --teal: #7fe9f2;
+  --ink: #2b1b52;
+  --lilac: #b9a2e6;
+  --display: "Lilita One", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #130d38;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #1d1247 url("/sky.jpg") center / cover;
+  color: var(--cream);
+  font: 600 1rem/1.5 "Nunito Variable", system-ui, sans-serif;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Wide screens: words on the left, Zippy on the right ---- */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  row-gap: clamp(0.75rem, 2.8vh, 1.75rem);
+  padding: 0 0 0 max(6.5vw, env(safe-area-inset-left));
+}
+
+.intro {
+  position: relative;
+  grid-area: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 2.6vh, 1.6rem);
+}
+
+.signup {
+  position: relative;
+  grid-area: 3 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1.4vh, 1rem);
+  max-width: 32.5rem;
+}
+
+.scene {
+  position: absolute;
+  top: 3vh;
+  left: 71%;
+  height: 99vh;
+  height: 99dvh;
+  aspect-ratio: 900 / 1100;
+  translate: -50% 0;
+}
+
+.scene img,
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene.ready img {
+  visibility: hidden;
+}
+
+.home {
+  position: absolute;
+  top: 7vh;
+  right: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #bff6ff;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.home svg {
+  fill: var(--teal);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    scale: 0.72;
+    opacity: 0.65;
+  }
+}
+
+/* ---- Words ---- */
+
+.logo {
+  width: clamp(6.5rem, min(13.2vw, 20vh), 12rem);
+  height: auto;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(2rem, min(4.2vw, 9vh), 5rem) / 1.05 var(--display);
+}
+
+/* Each sentence of the headline gets its own line. */
+h1 span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* The teal of STOMP in the logo and of the Home star, light at the top. */
+h1 .plea {
+  margin-bottom: -0.15em;
+  padding-bottom: 0.15em;
+  background: linear-gradient(#d4fff4 15%, #5fdde6 55%, #35b4d6 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.intro p {
+  max-width: 31rem;
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(1rem, min(1.46vw, 2.6vh), 1.35rem);
+}
+
+/* ---- Form ---- */
+
+.form {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.form input:not(.hidden) {
+  flex: 1 1 12rem;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0 1.4rem;
+  border: 2px solid var(--lilac);
+  border-radius: 1.75rem;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 1.06rem "Nunito Variable", system-ui, sans-serif;
+}
+
+.form input::placeholder {
+  color: #6b5a94;
+  opacity: 1;
+}
+
+.form button {
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--gold);
+  color: var(--ink);
+  font: 400 1.25rem var(--display);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.form button:hover {
+  background: #ffd98f;
+}
+
+.form button:disabled {
+  background: #d9b577;
+  cursor: progress;
+}
+
+.form :is(input, button):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #ffb8a8;
+  font-weight: 700;
+}
+
+.error:empty {
+  display: none;
+}
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.5rem;
+}
+
+.thanks strong {
+  color: var(--gold);
+  font: 400 1.5rem/1.2 var(--display);
+  text-wrap: balance;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.store {
+  padding: 0.2rem 0.85rem;
+  border: 1.5px solid #cdbbef;
+  border-radius: 1rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- Upright screens (phones, tablets): words, Zippy, then the form at the bottom ---- */
+
+@media (max-aspect-ratio: 1 / 1) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    justify-items: center;
+    row-gap: 0;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .intro {
+    grid-area: 1 / 1;
+    align-items: center;
+    gap: clamp(0.4rem, 1.4vh, 1.25rem);
+  }
+
+  .logo {
+    width: clamp(5rem, 13.5vh, 13rem);
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, min(8.2vw, 4.4vh), 4.5rem);
+  }
+
+  .intro p {
+    max-width: 23rem;
+    font-size: clamp(0.95rem, 1.95vh, 1.4rem);
+    line-height: 1.4;
+  }
+
+  /* Sits in the space between the words and the form; the form covers the planet's lower half. */
+  .scene {
+    position: relative;
+    grid-area: 2 / 1;
+    top: 0;
+    left: auto;
+    width: auto;
+    height: 62vh;
+    height: 62dvh;
+    translate: none;
+  }
+
+  .signup {
+    grid-area: 3 / 1;
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .form {
+    flex-flow: column nowrap;
+  }
+
+  .form input:not(.hidden) {
+    flex: none;
+  }
+
+  .thanks {
+    padding: 0.9rem 1.25rem;
+    border-radius: 1.75rem;
+    background: var(--ink);
+  }
+
+  .error {
+    flex-basis: auto;
+    padding: 0.4rem 1rem;
+    border-radius: 1rem;
+    background: var(--ink);
+  }
+
+  .stores {
+    align-self: center;
+    justify-content: center;
+    gap: min(0.45rem, 1.5vw);
+    padding: 0.35rem 0.5rem;
+    border-radius: 1.4rem;
+    background: rgb(29 18 71 / 0.8);
+    font-size: min(0.82rem, 3.4vw);
+  }
+
+  .store {
+    padding-inline: min(0.65rem, 2.2vw);
+  }
+
+  .home {
+    top: max(1.25rem, env(safe-area-inset-top));
+    right: 1.25rem;
+  }
+
+  .home span {
+    display: none;
+  }
+}
+
+/* ---- Very short screens (a phone on its side) ---- */
+
+@media (max-height: 480px) and (min-aspect-ratio: 1 / 1) {
+  .page {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    row-gap: 0.6rem;
+    padding-left: max(4vw, env(safe-area-inset-left));
+  }
+
+  .logo {
+    width: clamp(4rem, 19vh, 6rem);
+  }
+
+  .intro {
+    gap: 0.4rem;
+  }
+
+  h1 {
+    font-size: clamp(1.3rem, min(4vw, 9vh), 2.2rem);
+  }
+
+  .intro p {
+    font-size: clamp(0.8rem, 3.8vh, 1rem);
+    line-height: 1.35;
+  }
+
+  .scene {
+    left: 77%;
+  }
+
+  .form {
+    flex-wrap: nowrap;
+  }
+
+  .form:has(.error:not(:empty)) {
+    flex-wrap: wrap;
+  }
+
+  .form :is(input:not(.hidden), button) {
+    height: 2.75rem;
+  }
+
+  .form input:not(.hidden) {
+    flex: 1 1 0;
+    padding-inline: 1rem;
+  }
+
+  .form button {
+    padding-inline: 1.1rem;
+    font-size: 1.1rem;
+  }
+
+  .stores {
+    gap: 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  .home span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home svg {
+    animation: none;
+  }
+}
