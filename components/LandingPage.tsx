@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import ShootingStars from "./ShootingStars";
 import SignupForm from "./SignupForm";
@@ -37,6 +38,9 @@ export default function LandingPage() {
 
       <div className="signup">
         <SignupForm onSuccess={() => setSignals((n) => n + 1)} />
+        <p className="fine">
+          We’ll email you StarStomp news. <Link href="/privacy">Privacy policy</Link>
+        </p>
         <div className="stores">
           <span>Coming soon to</span>
           <span className="store">App Store</span>

@@ -26,6 +26,10 @@ Until then the page runs in test mode: the form works, and says that the email w
 | --- | --- |
 | `app/page.tsx` | The page itself. It shows `LandingPage`. |
 | `app/layout.tsx` | Fonts, browser tab title and description. |
+| `lib/site.ts` | The web address, the title and description that Google shows, and the privacy contact email. |
+| `app/privacy/page.tsx` | The privacy policy. |
+| `app/robots.ts`, `app/sitemap.ts` | Tell search engines which pages to read. |
+| `app/opengraph-image.jpg` | The picture shown when someone shares the link. |
 | `app/globals.css` | All the styling. The phone layout is near the bottom. |
 | `app/api/subscribe/route.ts` | Runs on the server. Checks the email and sends it to SendPulse. |
 | `components/LandingPage.tsx` | The words, and the order of the layers. |
