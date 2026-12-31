@@ -62,12 +62,76 @@ body {
   max-width: 32.5rem;
 }
 
+/* The portal's width is 9/16 of its height. Zippy's planet overlaps its lower left corner. */
+.page {
+  --portal-height: min(86vh, 56vw);
+  --portal-height: min(86dvh, 56vw);
+  --portal-right: 6.5vw;
+  --portal-left: calc(100% - var(--portal-right) - var(--portal-height) * 0.5625);
+}
+
+.portal {
+  position: absolute;
+  top: calc(50% - var(--portal-height) / 2);
+  right: var(--portal-right);
+  height: var(--portal-height);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 4px solid #bff6ff;
+  border-radius: clamp(1.2rem, 4vh, 2.2rem);
+  background: #1d1247;
+  box-shadow:
+    0 0 18px var(--teal),
+    0 0 70px rgb(53 180 214 / 0.67),
+    0 0 150px rgb(95 221 230 / 0.33);
+}
+
+.portal video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The glow on the inside of the frame. On phones, the dark fade behind the words and the form. */
+.portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 40px rgb(127 233 242 / 0.5);
+  pointer-events: none;
+}
+
+.pause {
+  position: absolute;
+  right: calc(var(--portal-right) + 1rem);
+  bottom: calc(50% - var(--portal-height) / 2 + 1rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid rgb(255 242 224 / 0.8);
+  border-radius: 50%;
+  background: rgb(29 18 71 / 0.7);
+  cursor: pointer;
+}
+
+.pause svg {
+  fill: var(--cream);
+}
+
+.pause:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
 .scene {
   position: absolute;
-  top: 3vh;
-  left: 71%;
-  height: 99vh;
-  height: 99dvh;
+  bottom: -12vh;
+  left: calc(var(--portal-left) - var(--portal-height) * 0.06);
+  height: calc(var(--portal-height) * 0.77);
   aspect-ratio: 900 / 1100;
   translate: -50% 0;
 }
@@ -86,17 +150,12 @@ body {
 
 .home {
   position: absolute;
-  top: 7vh;
-  right: 5vw;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: #bff6ff;
-  font-size: 0.95rem;
-  font-weight: 800;
+  top: 11vh;
+  right: calc(100% - var(--portal-left) + 1.5rem);
 }
 
 .home svg {
+  display: block;
   fill: var(--teal);
   animation: twinkle 3.2s ease-in-out infinite;
 }
@@ -293,16 +352,50 @@ h1 .plea {
     line-height: 1.4;
   }
 
-  /* Sits in the space between the words and the form; the form covers the planet's lower half. */
-  .scene {
+  /* The video fills the screen. There is no room for the 3D Zippy as well. */
+  .scene,
+  .home {
+    display: none;
+  }
+
+  .portal {
+    inset: 0;
+    height: auto;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: #130d38;
+    box-shadow: none;
+  }
+
+  /* The whole width shows, so Zippy stays in view when he changes lane.
+     Moved up on short screens, so his feet (84% down) stay above the form. */
+  .portal video {
+    height: 177.8vw;
+    translate: 0 min(0px, 100dvh - 149.4vw - 245px);
+    mask-image: linear-gradient(#000 86%, transparent 98%);
+  }
+
+  .portal::after {
+    box-shadow: none;
+    background: linear-gradient(
+      rgb(19 13 56 / 0.95),
+      rgb(19 13 56 / 0.85) 24%,
+      rgb(19 13 56 / 0) 40%,
+      rgb(19 13 56 / 0) 66%,
+      #130d38 80%
+    );
+  }
+
+  /* Sits just above the form, on the right. */
+  .pause {
     position: relative;
+    right: auto;
+    bottom: auto;
     grid-area: 2 / 1;
-    top: 0;
-    left: auto;
-    width: auto;
-    height: 62vh;
-    height: 62dvh;
-    translate: none;
+    align-self: end;
+    justify-self: end;
+    margin-bottom: 0.8rem;
   }
 
   .signup {
@@ -353,15 +446,6 @@ h1 .plea {
   .store {
     padding-inline: min(0.65rem, 2.2vw);
   }
-
-  .home {
-    top: max(1.25rem, env(safe-area-inset-top));
-    right: 1.25rem;
-  }
-
-  .home span {
-    display: none;
-  }
 }
 
 /* ---- Very short screens (a phone on its side) ---- */
@@ -388,10 +472,6 @@ h1 .plea {
   .intro p {
     font-size: clamp(0.8rem, 3.8vh, 1rem);
     line-height: 1.35;
-  }
-
-  .scene {
-    left: 77%;
   }
 
   .form {
@@ -421,9 +501,6 @@ h1 .plea {
     font-size: 0.78rem;
   }
 
-  .home span {
-    display: none;
-  }
 }
 
 /* ---- The privacy page. Unlike the landing page, it scrolls. ---- */

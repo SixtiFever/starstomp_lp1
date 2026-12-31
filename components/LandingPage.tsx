@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import HeroVideo from "./HeroVideo";
 import ShootingStars from "./ShootingStars";
 import SignupForm from "./SignupForm";
 import ZippyScene from "./ZippyScene";
 
-/** The whole page: sky at the back, Zippy on his planet, then the words and the form. */
+/** The whole page: sky at the back, the gameplay video, Zippy on his planet, then the words and the form. */
 export default function LandingPage() {
   // Goes up by one per sign-up. ShootingStars sends a gold star from Zippy to Home each time.
   const [signals, setSignals] = useState(0);
@@ -15,11 +16,12 @@ export default function LandingPage() {
     <main className="page">
       <ShootingStars signals={signals} />
 
+      <HeroVideo />
+
       <div className="home" id="home-star">
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
           <path d="M13 0 15.6 10.4 26 13 15.6 15.6 13 26 10.4 15.6 0 13 10.4 10.4Z" />
         </svg>
-        <span>Home (probably)</span>
       </div>
 
       <ZippyScene />

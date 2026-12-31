@@ -131,7 +131,7 @@ export default function ShootingStars({ signals }: { signals: number }) {
     if (signals === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const zippy = document.getElementById("zippy")?.getBoundingClientRect();
     const home = document.querySelector("#home-star svg")?.getBoundingClientRect();
-    if (!zippy || !home) return;
+    if (!zippy?.width || !home?.width) return; // Phones show the video instead of Zippy and Home.
     const x = zippy.left + zippy.width * 0.5;
     const y = zippy.top + zippy.height * 0.06;
     const life = 1.5;

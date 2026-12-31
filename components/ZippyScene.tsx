@@ -19,7 +19,8 @@ export default function ZippyScene() {
 
   useEffect(() => {
     const box = boxRef.current;
-    if (!box) return;
+    // Upright screens show the video instead, so don't download the 3D there.
+    if (!box || !box.clientWidth) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
     startScene(box, () => !cancelled && setReady(true))
