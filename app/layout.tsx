@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource/lilita-one/latin-400.css";
 import "@fontsource-variable/nunito/wght.css";
 import { DESCRIPTION, SITE_NAME, SITE_URL, TITLE } from "@/lib/site";
@@ -22,7 +23,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Counts visits for the Analytics tab in Vercel. No cookies. */}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -16,7 +16,7 @@ export default function Privacy() {
       <article>
         <Link href="/">Back to StarStomp</Link>
         <h1>Privacy Policy</h1>
-        <p>Last updated: 28 December 2026</p>
+        <p>Last updated: 2 January 2027</p>
         <p>
           This policy covers the StarStomp website. “We” means the makers of StarStomp. The game will
           have its own policy when it comes out.
@@ -32,6 +32,11 @@ export default function Privacy() {
             website host records these to run the site and block spam.
           </li>
           <li>
+            <strong>Anonymous visit statistics</strong>, such as which page was viewed, the site that
+            linked to it, the rough location, and the type of device and browser. These aren’t tied to
+            your name, email address or IP address.
+          </li>
+          <li>
             <strong>Whether our emails are opened or clicked</strong>. Our email service can record
             this.
           </li>
@@ -44,6 +49,7 @@ export default function Privacy() {
           this because you asked us to by signing up. We don’t sell your details or use them to
           advertise other companies.
         </p>
+        <p>We use the visit statistics to see how many people visit and where they come from.</p>
 
         <h2>Who handles it for us</h2>
         <ul>
@@ -52,7 +58,8 @@ export default function Privacy() {
             emails.
           </li>
           <li>
-            <a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts this website.
+            <a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts this website and counts visits
+            to it.
           </li>
         </ul>
         <p>
